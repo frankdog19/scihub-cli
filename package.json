@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Fetch research-paper PDFs by DOI from the command line. Zero dependencies, single file, mirror fallback.",
   "bin": {
-    "scihub": "./scihub.js"
+    "scihub": "scihub.js"
   },
   "main": "./scihub.js",
   "scripts": {
