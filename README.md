@@ -72,7 +72,16 @@ const r = await downloadDoi('10.1021/bi050765p', { outDir: 'pdfs' });
 
 ## Use it as an agent skill
 
-This repo ships a [`SKILL.md`](SKILL.md). Drop it into your agent's skills directory and the agent can install the tool and fetch papers on demand — no extra prompting required.
+```bash
+npx skills add frankdog19/scihub-cli
+```
+
+One command installs the `scihub` skill for your agent through the [skills](https://github.com/vercel-labs/skills) CLI. It auto-detects your agent (Claude Code, Cursor, Codex, 50+ others), fetches this repo, and drops the skill into `.agents/skills/scihub/`.
+
+- Add `--yes` to skip prompts (non-interactive / CI)
+- Add `-g` to install globally instead of per-project
+
+Prefer it by hand? Just copy [`SKILL.md`](SKILL.md) into your agent's skills directory.
 
 ## How it works
 
