@@ -19,13 +19,7 @@ Fetch research-paper PDFs by DOI. Zero-dependency, single-file tool.
 
 ## One-time install
 
-Prefer `npx` (no install needed). If you want the `scihub` command available:
-
-```bash
-npm install -g scihub-cli
-```
-
-If npm is unavailable, grab the single file:
+Grab the single file (no npm needed):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/frankdog19/scihub-cli/main/scihub.js -o scihub && chmod +x scihub
@@ -34,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/frankdog19/scihub-cli/main/scihub.j
 ## How to run it
 
 ```bash
-scihub <doi> [doi2 ...] [-o <outDir>] [-f <doiFile>] [-m <mirrorUrl>]
+./scihub <doi> [doi2 ...] [-o <outDir>] [-f <doiFile>] [-m <mirrorUrl>]
 ```
 
 | Flag | Meaning |
@@ -47,10 +41,12 @@ scihub <doi> [doi2 ...] [-o <outDir>] [-f <doiFile>] [-m <mirrorUrl>]
 Examples:
 
 ```bash
-scihub 10.1021/bi050765p
-scihub -f paper_dois.txt -o pdfs/
-scihub -m https://sci-hub.ru 10.1002/bip.23006
+./scihub 10.1021/bi050765p
+./scihub -f paper_dois.txt -o pdfs/
+./scihub -m https://sci-hub.ru 10.1002/bip.23006
 ```
+
+On Windows without Git Bash, run it as `node scihub.js <doi> ...` instead.
 
 ## What to expect
 

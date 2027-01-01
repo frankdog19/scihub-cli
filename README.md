@@ -3,7 +3,8 @@
 **Fetch any research paper by DOI, from the command line.** One file. Zero dependencies.
 
 ```bash
-npx scihub-cli 10.1021/bi050765p        # → a verified PDF, in seconds
+curl -fsSL https://raw.githubusercontent.com/frankdog19/scihub-cli/main/scihub.js -o scihub && chmod +x scihub
+./scihub 10.1021/bi050765p         # → a verified PDF, in seconds
 ```
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -25,27 +26,21 @@ Most "download a paper by DOI" tools are heavy: a pile of dependencies, a build 
 
 ## Install
 
-Pick whichever suits you:
+Grab the single file — no npm, no build step, no dependencies:
 
 ```bash
-# 1. npx — no install at all (recommended)
-npx scihub-cli 10.1021/bi050765p
-
-# 2. install globally, then use the `scihub` command
-npm install -g scihub-cli
-
-# 3. or just grab the single file — no npm required
-curl -fsSL https://raw.githubusercontent.com/frankdog19/scihub-cli/main/scihub.js -o scihub \
-  && chmod +x scihub
+curl -fsSL https://raw.githubusercontent.com/frankdog19/scihub-cli/main/scihub.js -o scihub && chmod +x scihub
 ```
+
+`./scihub` is now ready. (On Windows, run it from Git Bash, or invoke it directly with `node scihub.js`.)
 
 ## Usage
 
 ```bash
-scihub 10.1021/bi050765p                     # one paper
-scihub 10.1021/aaa 10.1002/bbb 10.1126/ccc   # several at once
-scihub -f dois.txt -o pdfs/                  # from a file, custom output dir
-scihub -m https://sci-hub.ru 10.1021/aaa     # pin a mirror (tried first)
+./scihub 10.1021/bi050765p                     # one paper
+./scihub 10.1021/aaa 10.1002/bbb 10.1126/ccc   # several at once
+./scihub -f dois.txt -o pdfs/                  # from a file, custom output dir
+./scihub -m https://sci-hub.ru 10.1021/aaa     # pin a mirror (tried first)
 ```
 
 Example output:
@@ -69,7 +64,7 @@ Exits non-zero if any DOI failed, so it drops cleanly into shell pipelines and C
 ## Use it as a module
 
 ```js
-const { downloadDoi } = require('scihub-cli');
+const { downloadDoi } = require('./scihub');
 
 const r = await downloadDoi('10.1021/bi050765p', { outDir: 'pdfs' });
 // → { doi, status: 'ok' | 'skipped' | 'failed', file, size, mirror }
