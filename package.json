@@ -1,0 +1,36 @@
+{
+  "name": "scihub-cli",
+  "version": "1.0.0",
+  "description": "Fetch research-paper PDFs by DOI from the command line. Zero dependencies, single file, mirror fallback.",
+  "bin": {
+    "scihub": "./scihub.js"
+  },
+  "main": "./scihub.js",
+  "scripts": {
+    "test": "node scihub.js --version"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "scihub",
+    "doi",
+    "pdf",
+    "paper",
+    "articles",
+    "research",
+    "cli",
+    "downloader"
+  ],
+  "license": "MIT",
+  "author": "frankdog <frankdog@chemoinfolab.com>",
+  "files": [
+    "scihub.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frankdog19/scihub-cli.git"
+  }
+}

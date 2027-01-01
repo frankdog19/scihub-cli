@@ -1,0 +1,10 @@
+# dependencies / build
+node_modules/
+
+# downloaded papers (never commit these)
+downloads/
+*.pdf
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
