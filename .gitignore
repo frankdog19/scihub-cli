@@ -8,3 +8,6 @@ downloads/
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+
+# secrets (never commit tokens)
+.npmrc
